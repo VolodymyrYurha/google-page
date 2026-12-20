@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "My Start Page",
+  "version": "2.2",
+  "description": "Visual bookmark start page: pages, boards, drag & drop, wallpapers, incognito and privacy modes.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab"
+  ],
+  "optional_permissions": [
+    "bookmarks"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_title": "Save to Start Page",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/i16.png",
+      "32": "icons/i32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/i16.png",
+    "32": "icons/i32.png",
+    "48": "icons/i48.png",
+    "128": "icons/i128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Save this page to Start Page"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

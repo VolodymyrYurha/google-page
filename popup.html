@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="msg" hidden></div>
+  <div id="main" hidden>
+    <div class="head"><h1 id="ttl">Saved to Start Page</h1><button id="x" class="x" title="Close">✕</button></div>
+    <div class="grid">
+      <div class="thumb"><img id="fav" alt=""></div>
+      <div class="form">
+        <label>Name <input id="name" type="text" spellcheck="false"></label>
+        <label>Page <select id="page"></select></label>
+        <label>Board <select id="board"></select></label>
+        <label id="nbWrap" hidden>New board <input id="nb" type="text" placeholder="Board name" spellcheck="false"></label>
+      </div>
+    </div>
+    <div class="btns"><button id="rm" class="sec">Remove</button><button id="done" class="pri">Done</button></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

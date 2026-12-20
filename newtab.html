@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+  <script src="boot.js"></script>
+</head>
+<body>
+  <div id="bg"><video id="bgVideo" muted loop playsinline autoplay hidden></video></div>
+  <div id="dim"></div>
+
+  <header id="top">
+    <div class="bar">
+      <button class="nav" id="pgAddL" data-i="plus" title="New page"></button>
+      <div id="pages"></div>
+      <button class="nav" id="pgAdd" data-i="plus" title="New page"></button>
+    </div>
+  </header>
+
+  <main id="boards"></main>
+  <button id="newBoard" class="glass">+ New board</button>
+
+  <aside id="fab">
+    <button class="fb sub" id="fImport" data-i="download" title="Import"></button>
+    <button class="fb sub incog" id="fIncog" data-i="incognito" title="Open links in incognito"></button>
+    <button class="fb sub" id="fOrder" data-i="order" title="Page order (priority)"></button>
+    <button class="fb sub" id="fEdit" data-i="grid" title="Edit: add, rename, drag & drop"></button>
+    <button class="fb sub del" id="fDel" data-i="trash" title="Delete mode"></button>
+    <button class="fb sub priv" id="fPriv" data-i="eye" title="Privacy mode (blur)"></button>
+    <button class="fb gear" id="fGear" data-i="gear" title="Toggle toolbar"></button>
+  </aside>
+
+  <button class="fb" id="btnStyle" data-i="image" title="Wallpaper & style"></button>
+
+  <div id="importMenu" class="menu" hidden>
+    <button id="miBookmarks"><span data-i="chrome"></span>Import Browser Bookmarks</button>
+    <button id="miText"><span data-i="file"></span>Import Links from Text/File</button>
+    <button id="miRestore"><span data-i="upload"></span>Restore backup (JSON)</button>
+    <button id="miBackup"><span data-i="download"></span>Export backup (JSON)</button>
+  </div>
+
+  <section id="panel" class="panel" hidden>
+    <h3>Style</h3>
+    <div class="seg">
+      <button data-mode="dark">Dark</button>
+      <button data-mode="light">Light</button>
+    </div>
+    <div class="lbl">WALLPAPERS</div>
+    <div id="walls" class="walls"></div>
+    <div class="lbl">YOUR BACKGROUND</div>
+    <div class="rowb">
+      <button id="bgUpload">Upload image / GIF / video…</button>
+      <button id="bgRemove">Remove</button>
+    </div>
+    <div class="rowb">
+      <input id="bgUrl" type="text" placeholder="…or paste image / GIF / mp4 URL">
+      <button id="bgUrlOk">Set</button>
+    </div>
+    <div class="lbl">TUNE</div>
+    <label class="ctl">Dim <input id="dim-range" type="range" min="0" max="0.8" step="0.05"> <button class="rs" data-k="dim" title="Reset to default">↺</button></label>
+    <label class="ctl">Frost <input id="blur" type="range" min="0" max="60" step="1"> <button class="rs" data-k="blur" title="Reset to default">↺</button></label>
+    <label class="ctl">Glass tint <input id="tint" type="range" min="0" max="2" step="0.05"> <button class="rs" data-k="tint" title="Reset to default">↺</button></label>
+    <label class="ctl">Edge padding <input id="padr" type="range" min="0" max="80" step="2"> <button class="rs" data-k="pad" title="Reset to default">↺</button></label>
+    <label class="ctl">Accent <input id="accent" type="color"><span class="sp"></span><button class="rs" id="accentReset" title="Reset to default">↺</button></label>
+    <label class="ctl chk"><input id="optDesc" type="checkbox"> Show link descriptions</label>
+    <label class="ctl chk"><input id="optSlide" type="checkbox"> Always slide long names (default: on hover)</label>
+  </section>
+
+  <dialog id="dlgOrder">
+    <h3>Page order</h3>
+    
+    <div id="ordPrev" class="ordprev"></div>
+    <div class="ordbar">
+      <button id="ordNew">＋ New page</button><span class="sp"></span>
+      <label class="ordall"><input type="checkbox" id="ordAll"> All</label>
+      <button id="ordDel" class="danger" disabled>Delete</button>
+    </div>
+    <div id="ordList"></div>
+    <div class="row"><span class="sp"></span><button class="primary" id="ordDone">Done</button></div>
+  </dialog>
+
+  <dialog id="dlgImport">
+    <h3>Import links</h3>
+    <p class="hint">One link per line: <code>https://site.com</code> or <code>Title | https://site.com</code>.
+      Start a line with <code>#</code> to name a board. Or choose an HTML bookmarks / CSV / text file.</p>
+    <textarea id="itText" rows="9" placeholder="# Dev&#10;GitHub | https://github.com&#10;https://stackoverflow.com"></textarea>
+    <div class="row">
+      <button id="itFile" type="button">Choose file…</button>
+      <span class="sp"></span>
+      <button id="itCancel" type="button">Cancel</button>
+      <button id="itOk" type="button" class="primary">Import</button>
+    </div>
+  </dialog>
+
+  <div id="toast"></div>
+  <input type="file" id="fileBg" accept="image/*,video/mp4,video/webm,video/quicktime" hidden>
+  <input type="file" id="fileImport" accept=".html,.htm,.csv,.txt,.md,text/*" hidden>
+  <input type="file" id="fileRestore" accept=".json,application/json" hidden>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
